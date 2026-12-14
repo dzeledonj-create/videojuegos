@@ -21,3 +21,7 @@ Route::get('/nivel1/juegos/filtro/{titulo}', function($titulo) {
     $juegos = DB::select('SELECT * FROM juegos WHERE LIKE ?', ['%$titulo%']);
     return response()->json($juegos);
 });
+Route::get('/nivel1/juegos/baratos/{precio}', function($precio){
+    $juegos = DB::select('SELECT * FROM juegos WHERE precio <= ? ORDER BY precio ASC', [$precio]);
+    return response()->json($juegos);
+});
