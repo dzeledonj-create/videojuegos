@@ -73,4 +73,10 @@ Route::get('/nivel2/juegos/filtro/{titulo}', function($titulo) {
     }else{
     return response()->json($juegos);
 }});
-Route
+Route::get('/nivel2/juegos/baratos/{precio}', function($precio){
+    $juegos = DB::table('juegos')->where('precio', '<=', $precio)->orderBy('precio', 'asc')->get();
+    if ($juegos->isEmpty()){
+        return response()->json(['mensaje' => 'No existe ningun registro con este precio'], 404);
+    }else{
+    return response()->json($juegos);
+}});
