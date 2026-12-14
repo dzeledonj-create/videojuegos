@@ -95,3 +95,15 @@ Route::get('/nivel2/juegos/buscar/{genero}', function($genero) {
     }else{
     return response()->json($juegos);
 }});
+Route::get('/nivel2/juegos/insertar', function(){
+    DB::table('juegos')->insert([
+        'titulo' => 'Elden Ring',
+        'plataforma' => 'PC, PS4, PS5, Xbox one, switch',
+        'genero' => 'RPG de Accion, mundo abierto',
+        'precio' => 59,
+        'nota_media' => 9,
+        'created_at' => now(),
+        'updated_at' => now()
+    ]);
+    return response()->json(['mensaje' => 'Producto insertado correctamente']);
+});
