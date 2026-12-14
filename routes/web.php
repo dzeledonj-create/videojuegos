@@ -136,4 +136,10 @@ Route::get('/nivel3/juegos/{id}', function($id) {
     }else{
     return response()->json($juegos);
 }})->whereNumber('id');
-
+Route::get('/nivel3/juegos/filtro/{titulo}', function($titulo) {
+    $juegos = juego::where('titulo', 'LIKE', '%'.$titulo.'%')->get();
+    if ($juegos->isEmpty()){
+        return response()->json(['mensaje' => 'No existe ningun registro con este titulo'], 404);
+    }else{
+    return response()->json($juegos);
+}});
