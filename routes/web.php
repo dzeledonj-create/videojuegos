@@ -34,3 +34,7 @@ Route::get('/nivel1/juegos/stats', function(){
         'mas_barato' =>round($juegos->mas_barato, 2)
     ]);
 });
+Route::get('nivel1/juegos/insertar', function(){
+    DB::insert('INSERT INTO juegos (titulo, plataforma, genero, precio, nota_media, created_at, updated_at) VALUES (?, ?, ?, ?, ?, NOW(), NOW())', ['Elden Ring', 'PC, PS4, PS5, Xbox one, switch', 'RPG de Accion, mundo abierto', 59, 9,]);
+    return response()->json(['mensaje' => 'Producto insertado correctamente']);
+});
