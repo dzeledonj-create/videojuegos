@@ -88,3 +88,10 @@ Route::get('/nivel2/stats', function () {
         'mas_barato' => DB::table('juegos')->min('precio'),
     ]);
 });
+Route::get('/nivel2/juegos/buscar/{genero}', function($genero) {
+    $juegos = DB::table('juegos')->where('genero', 'LIKE', '%'.$genero.'%')->get();
+    if ($juegos->isEmpty()){
+        return response()->json(['mensaje' => 'No existe ningun registro con este genero'], 404);
+    }else{
+    return response()->json($juegos);
+});
