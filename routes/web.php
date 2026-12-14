@@ -80,3 +80,11 @@ Route::get('/nivel2/juegos/baratos/{precio}', function($precio){
     }else{
     return response()->json($juegos);
 }});
+Route::get('/nivel2/stats', function () {
+    return response()->json([
+        'total' => DB::table('juegos')->count(),
+        'nota_media' => round(DB::table('juegos')->avg('nota_media'), 2),
+        'mas_caro' => DB::table('juegos')->max('precio'),
+        'mas_barato' => DB::table('juegos')->min('precio'),
+    ]);
+});
