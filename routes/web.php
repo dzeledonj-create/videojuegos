@@ -121,3 +121,6 @@ Route::get('/nivel2/juegos/eliminar/{id}', function($id){
     }else{
     return response()->json(['mensaje' => 'producto eliminado correctamente']);
 }});
+
+// nivel 3
+
