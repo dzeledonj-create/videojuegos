@@ -59,3 +59,14 @@ Route::get('/nivel2/juegos', function() {
     $juegos = DB::table('juegos')->get();
     return response()->json($juegos);
 });
+Route::get('/nivel2/juegos/{id}', function($id) {
+    $juegos = DB::table('juegos')->where('id', $id)->first();
+    if (!$juegos){
+        return response()->json(['mensaje' => 'No existe ningun registro con este id'], 404);
+    }else{
+    return response()->json($juegos);
+}})->whereNumber('id');
+Route::get('/nivel2/juegos/filtro/{titulo}', function($titulo) {
+    $juegos = DB::table('juegos')->where('titulo', 'LIKE', '%'.$titulo.'%')->get();
+    return response()->json($juegos);
+});
