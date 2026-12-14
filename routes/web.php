@@ -45,3 +45,10 @@ Route::get('nivel1/juegos/Update/{precio}/{id}', function($precio, $id){
     }
     return response()->json(['mensaje' => 'producto actualizado correctamente']);
 });
+Route::get('nivel1/juegos/eliminar/{id}', function($id){
+    $juegos = DB::delete('DELETE FROM juegos WHERE id = ?', [$id]);
+    if ($juegos === 0){
+        return response()->json(['mensaje' => 'no existe ningun juego con este id'], 404);
+    }
+    return response()->json(['mensaje' => 'producto eliminado correctamente']);
+});
