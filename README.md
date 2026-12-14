@@ -1,59 +1,13 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Videojuegos
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Ejercicio de Laravel 12 con la tabla `juegos` (titulo, plataforma, genero, precio, nota_media), hecho de tres formas: SQL directo, Query Builder y Eloquent.
 
-## About Laravel
+## Comparación de los 3 niveles
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Aspecto | Nivel 1 (SQL directo) | Nivel 2 (Query Builder) | Nivel 3 (Eloquent) |
+|---|---|---|---|
+| ¿Cuántas líneas necesitas para listar todos? | 2 líneas dentro de la ruta, pero la de la consulta es la más larga porque llevo el SQL entero: `DB::select('SELECT * FROM juegos')` | 2 líneas, y la consulta es más corta: `DB::table('juegos')->get()` | 2 líneas, y es la más corta de todas: `Juego::all()`. Ni siquiera escribo el nombre de la tabla |
+| ¿Necesitas escribir SQL? | Sí, todo: SELECT, WHERE, ORDER BY, INSERT, UPDATE y DELETE, con los `?` y el array de valores aparte | No. Uso métodos como `where`, `orderBy`, `count` o `insert` y Laravel genera el SQL | No. Trabajo con el modelo `Juego` y sus métodos (`all`, `find`, `create`, `save`, `delete`) |
+| ¿Qué devuelve: arrays u objetos? | Un array normal de PHP con objetos `stdClass` dentro (uno por fila) | Una `Collection` de Laravel con objetos `stdClass` dentro. Por eso para saber si está vacía tuve que usar `isEmpty()` en vez de `!` | Una `Collection` con objetos del modelo `Juego`, que se pueden modificar y guardar directamente |
+| ¿Cuál te parece más legible? | El menos legible. Las consultas largas son difíciles de revisar y me equivoqué con el orden de los `?`, con comas en los precios y con paréntesis sin cerrar | Bastante legible, se entiende leyendo los métodos en orden. Cada valor va junto a su columna y no hay que preocuparse del orden | El más legible, se lee casi como una frase. Además rellena `created_at` y `updated_at` solo |
+| ¿Cuál usarías en un proyecto real? ¿Por qué? | Solo para alguna consulta muy concreta o complicada que no se pueda hacer bien con los otros | Para consultas de estadísticas o informes, cuando no necesito trabajar con objetos del modelo | Eloquent para casi todo, porque el código es más corto, se entiende mejor, protege con `$fillable` y gestiona las fechas solo |
