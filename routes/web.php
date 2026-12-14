@@ -107,3 +107,10 @@ Route::get('/nivel2/juegos/insertar', function(){
     ]);
     return response()->json(['mensaje' => 'Producto insertado correctamente']);
 });
+Route::get('/nivel2/juegos/Update/{precio}/{id}', function($precio, $id){
+    $juegos = DB::table('juegos')->where('id', $id)->update(['precio' => $precio, 'updated_at' => now()]);
+    if ($juegos === 0){
+        return response()->json(['mensaje' => 'no existe ningun juego con este id'], 404);
+    }else{
+    return response()->json(['mensaje' => 'producto actualizado correctamente']);
+}});
