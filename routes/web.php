@@ -54,7 +54,7 @@ Route::get('nivel1/juegos/eliminar/{id}', function($id){
     return response()->json(['mensaje' => 'producto eliminado correctamente']);
 });
 
-// nievl 2
+// nievl 2 querys sin inyeccione en sql
 
 Route::get('/nivel2/juegos', function() {
     $juegos = DB::table('juegos')->get();
@@ -123,5 +123,10 @@ Route::get('/nivel2/juegos/eliminar/{id}', function($id){
     return response()->json(['mensaje' => 'producto eliminado correctamente']);
 }});
 
-// nivel 3
+// nivel 3 ahora con eloquent
+
+Route::get('/nivel3/juegos', function() {
+    $juegos = juego::all();
+    return response()->json($juegos);
+});
 
