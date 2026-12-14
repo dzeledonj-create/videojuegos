@@ -129,4 +129,11 @@ Route::get('/nivel3/juegos', function() {
     $juegos = juego::all();
     return response()->json($juegos);
 });
+Route::get('/nivel3/juegos/{id}', function($id) {
+    $juegos = juego::find($id);
+    if (!$juegos){
+        return response()->json(['mensaje' => 'No existe ningun registro con este id'], 404);
+    }else{
+    return response()->json($juegos);
+}})->whereNumber('id');
 
