@@ -38,3 +38,10 @@ Route::get('nivel1/juegos/insertar', function(){
     DB::insert('INSERT INTO juegos (titulo, plataforma, genero, precio, nota_media, created_at, updated_at) VALUES (?, ?, ?, ?, ?, NOW(), NOW())', ['Elden Ring', 'PC, PS4, PS5, Xbox one, switch', 'RPG de Accion, mundo abierto', 59, 9]);
     return response()->json(['mensaje' => 'Producto insertado correctamente']);
 });
+Route::get('nivel1/juegos/Update/{precio}/{id}', function($precio, $id){
+    $juegos = DB::update('UPDATE juegos SET precio = ?, updated_at = NOW() WHERE id = ?', [$precio, $id,]);
+    if ($juegos === 0){
+        return response()->json(['mensaje' => 'no existe ningun juego con este id'], 404);
+    }
+    return response()->json(['mensaje' => 'producto actualizado correctamente']);
+});
