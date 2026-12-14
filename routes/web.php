@@ -163,3 +163,12 @@ Route::get('/nivel3/juegos/actualizar/{id}', function($id){
         return response()->json(['mensaje' => 'Producto actualizado correctamente']);
     }
 });
+Route::get('/nivel3/juegos/eliminar/{id}', function($id){
+    $juego = juego::find($id);
+    if (!$juego){
+        return response()->json(['mensaje' => 'No existe ningun registro con este id'], 404);
+    }else{
+        $juego->delete();
+        return response()->json(['mensaje' => 'Producto eliminado correctamente']);
+    }
+});
