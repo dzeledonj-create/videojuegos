@@ -25,3 +25,12 @@ Route::get('/nivel1/juegos/baratos/{precio}', function($precio){
     $juegos = DB::select('SELECT * FROM juegos WHERE precio <= ? ORDER BY precio ASC', [$precio]);
     return response()->json($juegos);
 });
+Route::get('/nivel1/juegos/stats', function(){
+    $juegos = DB::selectOne('SELECT COUNT(*) AS total, AVG(nota_media) AS media, MAX(precio) AS mas_caro, MIN(precio) AS mas_barato FROM juegos');
+    return response()->json([
+        'total' => $juegos->total,
+        'nota_media' => round($juegos->media, 2),
+        'mas_caro' => round($juegos->mas_caro, 2),
+        'mas_barato' =>round($juegos->mas_barato, 2)
+    ]);
+});
