@@ -68,5 +68,9 @@ Route::get('/nivel2/juegos/{id}', function($id) {
 }})->whereNumber('id');
 Route::get('/nivel2/juegos/filtro/{titulo}', function($titulo) {
     $juegos = DB::table('juegos')->where('titulo', 'LIKE', '%'.$titulo.'%')->get();
+    if ($juegos->isEmpty()){
+        return response()->json(['mensaje' => 'No existe ningun registro con este titulo'], 404);
+    }else{
     return response()->json($juegos);
-});
+}});
+Route
