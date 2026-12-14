@@ -94,4 +94,4 @@ Route::get('/nivel2/juegos/buscar/{genero}', function($genero) {
         return response()->json(['mensaje' => 'No existe ningun registro con este genero'], 404);
     }else{
     return response()->json($juegos);
-});
+}});
