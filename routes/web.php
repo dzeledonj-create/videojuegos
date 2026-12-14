@@ -52,3 +52,10 @@ Route::get('nivel1/juegos/eliminar/{id}', function($id){
     }
     return response()->json(['mensaje' => 'producto eliminado correctamente']);
 });
+
+// nievl 2
+
+Route::get('/nivel2/juegos', function() {
+    $juegos = DB::table('juegos')->get();
+    return response()->json($juegos);
+});
