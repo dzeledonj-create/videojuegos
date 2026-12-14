@@ -143,3 +143,13 @@ Route::get('/nivel3/juegos/filtro/{titulo}', function($titulo) {
     }else{
     return response()->json($juegos);
 }});
+Route::get('/nivel3/juegos/insertar', function(){
+    $juego = juego::create([
+        'titulo' => 'Albion Online',
+        'plataforma' => 'PC, Movil',
+        'genero' => 'RPG de Accion, mundo abierto',
+        'precio' => 0,
+        'nota_media' => 8
+    ]);
+    return response()->json(['mensaje' => 'Producto insertado correctamente']);
+});
