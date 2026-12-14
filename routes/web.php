@@ -153,3 +153,13 @@ Route::get('/nivel3/juegos/insertar', function(){
     ]);
     return response()->json(['mensaje' => 'Producto insertado correctamente']);
 });
+Route::get('/nivel3/juegos/actualizar/{id}', function($id){
+    $juego = juego::find($id);
+    if (!$juego){
+        return response()->json(['mensaje' => 'No existe ningun registro con este id'], 404);
+    }else{
+        $juego->precio = 19.99;
+        $juego->save();
+        return response()->json(['mensaje' => 'Producto actualizado correctamente']);
+    }
+});
